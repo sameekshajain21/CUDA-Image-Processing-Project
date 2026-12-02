@@ -1,0 +1,52 @@
+INSTALLING AND RUNNING
+======================
+
+Requirements
+------------
+  * An NVIDIA GPU with compute capability 6.0 or newer (Pascal or later).
+  * CUDA Toolkit 11.0+ (nvcc on PATH) and a matching NVIDIA driver.
+  * A C++17 compiler: g++ 8+ (g++ 9+ recommended) or clang 10+.
+  * GNU make (or CMake 3.18+).
+  * Optional: Python 3 + Pillow, only for scripts/download_sipi.sh.
+
+No other libraries are needed: image I/O uses the single-header stb
+libraries that are vendored in lib/.
+
+Linux (including the Coursera lab)
+----------------------------------
+  git clone <this repository>
+  cd <repository>
+  make                 # builds bin/batch_edge_pipeline and the tools
+  make test            # host-side unit tests (no GPU needed)
+  ./run.sh             # full demo, writes everything to output/
+
+  If the default GPU architectures do not match your card or your nvcc is
+  older, pick one explicitly, e.g. for a Tesla T4:
+    make clean && make GENCODE="-arch=sm_75"
+  nvidia-smi --query-gpu=compute_cap --format=csv shows your card's value
+  (75 -> sm_75).
+
+  Building with CMake instead:
+    cmake -S . -B build-cmake -DCMAKE_CUDA_ARCHITECTURES=75
+    cmake --build build-cmake -j
+  (binaries are written to bin/ either way.)
+
+Windows
+-------
+  Use WSL2 with the CUDA-on-WSL driver and follow the Linux steps, or build
+  with CMake from a "x64 Native Tools" prompt with the CUDA Toolkit
+  installed:
+    cmake -S . -B build-cmake -G "Visual Studio 17 2022"
+    cmake --build build-cmake --config Release
+  (-ffp-contract=off is a GCC/Clang flag; with MSVC use /fp:precise, which
+  is the default.)
+
+macOS
+-----
+  CUDA is not supported on current macOS. Only `make tools test` (the CPU
+  helpers and unit tests) can be built there.
+
+Running on your own images
+--------------------------
+  ./bin/batch_edge_pipeline --input path/to/images --output out --verify 10
+  ./bin/batch_edge_pipeline --help     # all options

@@ -1,0 +1,16 @@
+# Build products
+bin/
+build/
+build-cmake/
+
+# Input datasets are regenerated deterministically by run.sh
+# (bin/generate_dataset) or downloaded by scripts/download_sipi.sh.
+data/small/
+data/large/
+data/sipi/
+data/sipi_raw/
+
+# Timing-only sweep outputs (the summary is kept in output/stream_scaling.csv)
+output/scaling/
+
+__pycache__/
